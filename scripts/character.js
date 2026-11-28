@@ -4,6 +4,11 @@ var editorMenuTable2; // جدول الزر الثاني
 var phoValue = 0; // متغير عالمي ومؤقت يبدأ من الصفر
 var uip = 1;
 var uiw = 0;
+const winn1Sound = Vars.tree.loadSound("winn1");
+const winn2Sound = Vars.tree.loadSound("winn2");
+const winn3Sound = Vars.tree.loadSound("winn3");
+const winn4Sound = Vars.tree.loadSound("winn4");
+
 
 Events.on(ClientLoadEvent, () => {
     let table = new Table(); // تم تعريف المتغير بشكل صحيح لتجنب انهيار اللعبة
@@ -41,6 +46,24 @@ function menuWelcome() {
                     p.button("winner mark", Icon.add, () => {
         	    if (uiw == 0) { 
             uiw = 1;
+       
+    	var randomNum = Math.floor(Math.random() * 4) + 1;
+    
+    if (randomNum == 1) {
+    winn1Sound.play(2.0);
+        
+        } else if (randomNum == 2) {
+        	    winn2Sound.play(2.0);
+        
+        } else if (randomNum == 3) {
+      
+      winn3Sound.play(2.0);
+        } else {
+        	
+        winn4Sound.play(2.0);
+        }
+                
+        playCoreDestroySequence(coreDestroyPhotos, 0.06, 560);
             }else{
             	uiw = 0;
             }
@@ -611,6 +634,42 @@ Events.on(BlockDestroyEvent, event => {
     if (build.team === playerTeam) return;
 
     if (uiw == 1) {
+    	var randomNum = Math.floor(Math.random() * 4) + 1;
+    
+    if (randomNum == 1) {
+    winn1Sound.play(2.0);
+        
+        } else if (randomNum == 2) {
+        	    winn2Sound.play(2.0);
+        
+        } else if (randomNum == 3) {
+      
+      winn3Sound.play(2.0);
+        } else {
+        	
+        winn4Sound.play(2.0);
+        }
+        playCoreDestroySequence(coreDestroyPhotos, 0.06, 560);
+    }
+});
+
+Events.on(SectorCaptureEvent, event => {
+    if (uiw == 1) {
+    	var randomNum = Math.floor(Math.random() * 4) + 1;
+    
+    if (randomNum == 1) {
+    winn1Sound.play(2.0);
+        
+        } else if (randomNum == 2) {
+        	    winn2Sound.play(2.0);
+        
+        } else if (randomNum == 3) {
+      
+      winn3Sound.play(2.0);
+        } else {
+        	
+        winn4Sound.play(2.0);
+        }
         playCoreDestroySequence(coreDestroyPhotos, 0.06, 560);
     }
 });
