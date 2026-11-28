@@ -9,6 +9,72 @@ const winn2Sound = Vars.tree.loadSound("winn2");
 const winn3Sound = Vars.tree.loadSound("winn3");
 const winn4Sound = Vars.tree.loadSound("winn4");
 
+function playCoreDestroySequence(imageNames, intervalSeconds, sizePx, offsetX, offsetY) {
+    if (!coreSequenceTable) return;
+    if (!imageNames || imageNames.length === 0) return;
+
+    const delayMs = Math.max(10, Math.round(intervalSeconds * 1000));
+    const currentRunId = ++coreSequenceRunId;
+    const xOffset = (typeof offsetX === "number") ? offsetX : 0;
+    const yOffset = (typeof offsetY === "number") ? offsetY : 0;
+
+    function renderStep(index) {
+        if (currentRunId !== coreSequenceRunId) return;
+
+        if (index >= imageNames.length) {
+            hideCoreSequenceTable();
+            return;
+        }
+
+        const imgName = imageNames[index];
+        let region = Core.atlas.find(imgName);
+
+        if ((!region || region === Core.atlas.find("error")) && imgName.endsWith(".png")) {
+            region = Core.atlas.find(imgName.slice(0, -4));
+        }
+
+        coreSequenceTable.clearChildren();
+        coreSequenceTable.visible = true;
+
+        if (region && region !== Core.atlas.find("error")) {
+            coreSequenceTable.center();
+            let cell = coreSequenceTable.image(region).size(sizePx).center();
+            cell.padLeft(xOffset);
+            cell.padTop(yOffset);
+        }
+    }
+
+    new java.lang.Thread(new java.lang.Runnable({
+        run: function() {
+            for (let i = 0; i < imageNames.length; i++) {
+                if (currentRunId !== coreSequenceRunId) return;
+
+                const stepIndex = i;
+                Core.app.post(new java.lang.Runnable({
+                    run: function() {
+                        renderStep(stepIndex);
+                    }
+                }));
+
+                try {
+                    java.lang.Thread.sleep(delayMs);
+                } catch (e) {
+                    break;
+                }
+            }
+
+            Core.app.post(new java.lang.Runnable({
+                run: function() {
+                    if (currentRunId === coreSequenceRunId) {
+                        hideCoreSequenceTable();
+                    }
+                }
+            }));
+        }
+    })).start();
+}
+
+
 
 Events.on(ClientLoadEvent, () => {
     let table = new Table(); // تم تعريف المتغير بشكل صحيح لتجنب انهيار اللعبة
@@ -63,7 +129,7 @@ function menuWelcome() {
         winn4Sound.play(2.0);
         }
                 
-        playCoreDestroySequence(coreDestroyPhotos, 0.06, 560);
+        playCoreDestroySequence(coreDestroyPhotos, 0.06, 560, 0, 0);
             }else{
             	uiw = 0;
             }
@@ -171,6 +237,8 @@ menu1.visibility = () => {
         let bEdit = new Button(Styles.none);
         let iconEdit = new TextureRegionDrawable(Blocks.switchBlock.uiIcon);
         bEdit.button(iconEdit, () => {
+        	
+
             if (Vars.net.client()) return;
             active = !active;
             Vars.state.rules.editor = active;
@@ -182,7 +250,24 @@ menu1.visibility = () => {
         let bPhom = new Button(Styles.none);
         bPhom.button(new TextureRegionDrawable(Icon.play), () => {
 
-
+    if (uiw == 1) {
+    	var randomNum = Math.floor(Math.random() * 4) + 1;
+    
+    if (randomNum == 1) {
+    winn1Sound.play(2.0);
+        
+        } else if (randomNum == 2) {
+        	    winn2Sound.play(2.0);
+        
+        } else if (randomNum == 3) {
+      
+      winn3Sound.play(2.0);
+        } else {
+        	
+        winn4Sound.play(2.0);
+        }
+        playCoreDestroySequence(coreDestroyPhotos, 0.06, 290, 0, -740);
+    }
 
      const mg = require("minigame");
     if (mg && typeof mg.openMenu === "function") {
@@ -563,65 +648,6 @@ Events.on(ClientLoadEvent, () => {
     Core.scene.add(coreSequenceTable);
 });
 
-function playCoreDestroySequence(imageNames, intervalSeconds, sizePx) {
-    if (!coreSequenceTable) return;
-    if (!imageNames || imageNames.length === 0) return;
-
-    const delayMs = Math.max(10, Math.round(intervalSeconds * 1000));
-    const currentRunId = ++coreSequenceRunId;
-
-    function renderStep(index) {
-        if (currentRunId !== coreSequenceRunId) return;
-
-        if (index >= imageNames.length) {
-            hideCoreSequenceTable();
-            return;
-        }
-
-        const imgName = imageNames[index];
-        let region = Core.atlas.find(imgName);
-
-        if ((!region || region === Core.atlas.find("error")) && imgName.endsWith(".png")) {
-            region = Core.atlas.find(imgName.slice(0, -4));
-        }
-
-        coreSequenceTable.clearChildren();
-        coreSequenceTable.visible = true;
-
-        if (region && region !== Core.atlas.find("error")) {
-            coreSequenceTable.image(region).size(sizePx).center();
-        }
-    }
-
-    new java.lang.Thread(new java.lang.Runnable({
-        run: function() {
-            for (let i = 0; i < imageNames.length; i++) {
-                if (currentRunId !== coreSequenceRunId) return;
-
-                const stepIndex = i;
-                Core.app.post(new java.lang.Runnable({
-                    run: function() {
-                        renderStep(stepIndex);
-                    }
-                }));
-
-                try {
-                    java.lang.Thread.sleep(delayMs);
-                } catch (e) {
-                    break;
-                }
-            }
-
-            Core.app.post(new java.lang.Runnable({
-                run: function() {
-                    if (currentRunId === coreSequenceRunId) {
-                        hideCoreSequenceTable();
-                    }
-                }
-            }));
-        }
-    })).start();
-}
 
 Events.on(BlockDestroyEvent, event => {
     if (!event || !event.tile || !event.tile.build) return;
@@ -649,7 +675,7 @@ Events.on(BlockDestroyEvent, event => {
         	
         winn4Sound.play(2.0);
         }
-        playCoreDestroySequence(coreDestroyPhotos, 0.06, 560);
+        playCoreDestroySequence(coreDestroyPhotos, 0.06, 560, 0, 0);
     }
 });
 
@@ -670,6 +696,6 @@ Events.on(SectorCaptureEvent, event => {
         	
         winn4Sound.play(2.0);
         }
-        playCoreDestroySequence(coreDestroyPhotos, 0.06, 560);
+        playCoreDestroySequence(coreDestroyPhotos, 0.06, 560, 0, 0);
     }
 });
