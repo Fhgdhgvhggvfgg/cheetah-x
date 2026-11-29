@@ -129,7 +129,8 @@ function menuWelcome() {
         winn4Sound.play(2.0);
         }
                 
-        playCoreDestroySequence(coreDestroyPhotos, 0.06, 560, 0, 0);
+const chosenPhotos = getRandomDestroyPhotos();
+playCoreDestroySequence(chosenPhotos,  0.06, 560, 0, 0);
             }else{
             	uiw = 0;
             }
@@ -266,7 +267,9 @@ menu1.visibility = () => {
         	
         winn4Sound.play(2.0);
         }
-        playCoreDestroySequence(coreDestroyPhotos, 0.06, 290, 0, -740);
+const chosenPhotos = getRandomDestroyPhotos();
+playCoreDestroySequence(chosenPhotos,  0.06, 290, 0, -740);
+
     }
 
      const mg = require("minigame");
@@ -603,6 +606,19 @@ Events.on(ClientLoadEvent, function() {
     Core.scene.add(iconTable);
 });
 
+function getRandomDestroyPhotos() {
+    let ran = Math.floor(Math.random() * 3);
+
+    if (ran === 0) {
+        return coreDestroyPhotos;
+    } else if (ran === 1) {
+        return coreDestroyPhotosA;
+    } else {
+        return coreDestroyPhotosB;
+    }
+}
+
+
 
 // مصفوفة أسماء الصور في الأطلس (بدون .png عادةً، أو بالاسم المسجل في Core.atlas)
 const coreDestroyPhotos = [
@@ -628,6 +644,56 @@ const coreDestroyPhotos = [
     "cheetah-x-winn11",
     "cheetah-x-winn11",
     "cheetah-x-winn11"
+];
+
+const coreDestroyPhotosA = [
+    "cheetah-x-winnA1",
+    "cheetah-x-winnA2",
+    "cheetah-x-winnA3",
+    "cheetah-x-winnA4",
+    "cheetah-x-winnA5",
+    "cheetah-x-winnA6",
+    "cheetah-x-winnA7",
+    "cheetah-x-winnA8",
+    "cheetah-x-winnA9",
+    "cheetah-x-winnA3",
+    "cheetah-x-winnA4",
+    "cheetah-x-winnA5",
+    "cheetah-x-winnA6",
+    "cheetah-x-winnA7",
+    "cheetah-x-winnA8",
+    "cheetah-x-winnA9",    
+    "cheetah-x-winnA9",
+    "cheetah-x-winnA9",
+    "cheetah-x-winnA9",    
+    "cheetah-x-winnA9",
+    "cheetah-x-winnA9",    
+    "cheetah-x-winnA9"
+];
+
+const coreDestroyPhotosB = [
+    "cheetah-x-winnB1",
+    "cheetah-x-winnB2",
+    "cheetah-x-winnB3",
+    "cheetah-x-winnB4",
+    "cheetah-x-winnB5",
+    "cheetah-x-winnB6",
+    "cheetah-x-winnB7",
+    "cheetah-x-winnB8",
+    "cheetah-x-winnB9",
+    "cheetah-x-winnB10",
+    "cheetah-x-winnB11",
+    "cheetah-x-winnB5",
+    "cheetah-x-winnB6",
+    "cheetah-x-winnB7",
+    "cheetah-x-winnB8",
+    "cheetah-x-winnB9",    
+    "cheetah-x-winnB10",
+    "cheetah-x-winnB11",
+    "cheetah-x-winnB11",    
+    "cheetah-x-winnB11",
+    "cheetah-x-winnB11",    
+    "cheetah-x-winnB11"
 ];
 
 var coreSequenceTable = null;
@@ -675,7 +741,8 @@ Events.on(BlockDestroyEvent, event => {
         	
         winn4Sound.play(2.0);
         }
-        playCoreDestroySequence(coreDestroyPhotos, 0.06, 560, 0, 0);
+        const chosenPhotos = getRandomDestroyPhotos();
+playCoreDestroySequence(chosenPhotos,  0.06, 560, 0, 0);
     }
 });
 
@@ -696,6 +763,7 @@ Events.on(SectorCaptureEvent, event => {
         	
         winn4Sound.play(2.0);
         }
-        playCoreDestroySequence(coreDestroyPhotos, 0.06, 560, 0, 0);
+        const chosenPhotos = getRandomDestroyPhotos();
+playCoreDestroySequence(chosenPhotos,  0.06, 560, 0, 0);
     }
 });
