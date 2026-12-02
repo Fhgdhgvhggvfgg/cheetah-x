@@ -177,12 +177,16 @@ playCoreDestroySequence(chosenPhotos,  0.06, 560, 0, 0);
         editorMenuTable1 = menus.menu1;;
         
         if (!Vars.state.rules.editor) {
+        	if (uip == 1) { 
             Vars.ui.hudGroup.addChild(editorMenuTable1);
+            }
         }
         
         // ضبط إحداثيات الأزرار في مكانها الصحيح
         try { 
+        	if (uip == 1) { 
             editorMenuTable1.setPosition(340, -330); 
+            }
         } catch(e) {}
         
     }).size(300, 100);
