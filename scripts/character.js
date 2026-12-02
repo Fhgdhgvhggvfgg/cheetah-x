@@ -316,15 +316,18 @@ Events.on(WorldLoadEvent, () => {
     editorMenuTable2 = menus.menu2;
     
     if (!Vars.state.rules.editor) {
+    	if (uip == 1) { 
         Vars.ui.hudGroup.addChild(editorMenuTable1);
+        }
         Vars.ui.hudGroup.addChild(editorMenuTable2);
     }
     
     // --- ضبط إحداثيات كل زر بشكل مستقل تماماً ---
     try { 
         // إحداثيات الزر الأول (مثال: x = 0, y = 230)
+        if (uip == 1) { 
         editorMenuTable1.setPosition(340, -330); 
-        
+        }
         // إحداثيات الزر الثاني (مثال: x = 60, y = 230 بجانبه، أو أي إحداثيات أخرى تريدها)
         editorMenuTable2.setPosition(0, 230); 
     } catch(e) {}
