@@ -1,0 +1,63 @@
+{
+alwaysUnlocked: true
+accel: 0.06
+drag: 0.06
+"template": "ErekirUnitType",
+alwaysUnlocked: false,
+canAttack:true,
+coreUnitDock:true,
+flying:true,
+health:40,
+outlineColor: 00000000
+hitSize: 7
+  "engineSize": 0, 
+localisedName: "mini dron",
+speed: 6,
+rotateSpeed: 10
+"type":"flying",
+
+abilities:[
+
+]
+
+"weapons":[
+
+    {
+    "layerOffset": -0.0001, 
+        rotate: false
+        mirror: false
+        shootY: 3
+        x: 0
+        y: 0
+        reload: 30
+        recoil: 0
+        ejectEffect: casing2
+        shootSound: shovelS
+        
+    bullet: {
+      type: LaserBulletType
+      buildingDamageMultiplier: 0.001
+                      recoil: -1
+        length: 60
+        width: 1
+        damage: 7
+        hitEffect: lightningShoot
+        shootEffect: lightningShoot
+        colors: [
+          ff0000
+          ff0000
+          FFFFFF
+        ],
+        sideAngle: -45
+        sideLength: 0
+        sideWidth: 3.4
+        		splashDamageRadius: 10
+		splashDamage: 7
+		hitEffect: blastExplosion
+        trailLength: 4
+        trailColor: ff0000
+    }
+    }
+]
+alwaysUnlocked: true
+}

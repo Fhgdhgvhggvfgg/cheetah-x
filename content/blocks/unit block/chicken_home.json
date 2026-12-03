@@ -21,6 +21,14 @@
 "time":50
 }
 
+{
+"unit":"mini_dron",
+"requirements":[
+"ram/0"
+],
+"time":50
+}
+
 ],
 
 
