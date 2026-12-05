@@ -75,7 +75,7 @@ function showMyDialog() {
           
           // Показ вікна якщо чекбокс активний
           if (Core.settings.getBool("mess", true)) {
-            showMyDialog();
+            
             //з викликом вікна яке тепер функція
           }
         });
